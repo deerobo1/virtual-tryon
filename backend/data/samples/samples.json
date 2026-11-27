@@ -1,0 +1,48 @@
+{
+  "license": "CC0 1.0 (Smithsonian Open Access)",
+  "source": "National Museum of African American History and Culture, Smithsonian Institution",
+  "samples": [
+    {
+      "file": "tshirt_gym.jpg",
+      "kind": "tshirt",
+      "title": "T-shirt for the 5th Street Gym",
+      "url": "https://nmaahc.si.edu/object/nmaahc_2012.123.8"
+    },
+    {
+      "file": "dress_striped.jpg",
+      "kind": "dress",
+      "title": "Grey, blue, and maize-colored cotton striped dress designed by Willi Smith",
+      "url": "https://nmaahc.si.edu/object/nmaahc_2007.3.158"
+    },
+    {
+      "file": "dress_floral.jpg",
+      "kind": "dress",
+      "title": "Red and white eyelet dress",
+      "url": "https://nmaahc.si.edu/object/nmaahc_2007.3.380"
+    },
+    {
+      "file": "skirt_printed.jpg",
+      "kind": "skirt",
+      "title": "Printed floral skirt worn by Lucy Lee Shirley as a child",
+      "url": "https://nmaahc.si.edu/object/nmaahc_2007.3.5"
+    },
+    {
+      "file": "skirt_denim.jpg",
+      "kind": "skirt",
+      "title": "Denim skirt designed by Arthur McGee",
+      "url": "https://nmaahc.si.edu/object/nmaahc_2007.3.56.2"
+    },
+    {
+      "file": "blouse_yellow.jpg",
+      "kind": "shirt",
+      "title": "Yellow blouse with floral brocade and sheer raglan sleeves",
+      "url": "https://nmaahc.si.edu/object/nmaahc_2007.3.647"
+    },
+    {
+      "file": "pants_green.jpg",
+      "kind": "pants",
+      "title": "Light green suit pants by Everett Hall",
+      "url": "https://nmaahc.si.edu/object/nmaahc_2007.3.610.2"
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+{
+ "photos": 54,
+ "clip_accuracy": 0.926,
+ "majority_baseline": 0.278,
+ "per_class_accuracy": {
+  "tshirt": 1.0,
+  "shirt": 1.0,
+  "dress": 0.733,
+  "skirt": 1.0,
+  "shorts": 1.0,
+  "pants": 1.0
+ },
+ "confusion": {
+  "order": [
+   "tshirt",
+   "tanktop",
+   "shirt",
+   "dress",
+   "skirt",
+   "shorts",
+   "pants"
+  ],
+  "matrix": [
+   [
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    11,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    15,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    15
+   ]
+  ]
+ },
+ "pipeline_success": 1.0,
+ "median_seconds": 3.325,
+ "source": "Smithsonian Open Access (NMAAHC), CC0; labels from museum titles",
+ "results": [
+  {
+   "id": "NMAAHC-2016_43_2_005",
+   "title": "Black t-shirt printed with \"Black Lives Matter\"",
+   "kind": "tshirt",
+   "predicted": "tshirt",
+   "p_true": 0.7256,
+   "pipeline_ok": true,
+   "seconds": 6.55
+  },
+  {
+   "id": "NMAAHC-2016_20_001",
+   "title": "T-shirt worn by Rahiel Tesfamariam at a protest commemorating Michael Brown",
+   "kind": "tshirt",
+   "predicted": "tshirt",
+   "p_true": 0.5699,
+   "pipeline_ok": true,
+   "seconds": 3.29
+  },
+  {
+   "id": "NMAAHC-2019_41_5_001",
+   "title": "Blue t-shirt for Andrew Gillum gubernatorial campaign",
+   "kind": "tshirt",
+   "predicted": "tshirt",
+   "p_true": 0.8575,
+   "pipeline_ok": true,
+   "seconds": 2.75
+  },
+  {
+   "id": "NMAAHC-2019_43_1_001",
+   "title": "T-shirt from the 2018 Stacey Abrams Georgia gubernatorial campaign",
+   "kind": "tshirt",
+   "predicted": "tshirt",
+   "p_true": 0.7451,
+   "pipeline_ok": true,
+   "seconds": 2.3
+  },
+  {
+   "id": "NMAAHC-2016_43_1_001",
+   "title": "Black t-shirt for 300 Men March worn at a rally after the death of Freddie Gray",
+   "kind": "tshirt",
+   "predicted": "tshirt",
+   "p_true": 0.6493,
+   "pipeline_ok": true,
+   "seconds": 2.23
+  },
+  {
+   "id": "NMAAHC-2007_3_225_001",
+   "title": "Pale green blouse with lace trim",
+   "kind": "shirt",
+   "predicted": "shirt",
+   "p_true": 0.6111,
+   "pipeline_ok": true,
+   "seconds": 3.29
+  },
+  {
+   "id": "NMAAHC-B709D1FC5E722_5001",
+   "title": "Women's US Army Service shirt worn by Brigadier General Hazel Johnson-Brown",
+   "kind": "shirt",
+   "predicted": "shirt",
+   "p_true": 0.4634,
+   "pipeline_ok": true,
+   "seconds": 2.25
+  },
+  {
+   "id": "NMAAHC-2007_3_820_001",
+   "title": "Yellow A-line dress with cap sleeves",
+   "kind": "dress",
+   "predicted": "dress",
+   "p_true": 0.7959,
+   "pipeline_ok": true,
+   "seconds": 4.08
+  },
+  {
+   "id": "NMAAHC-2007_3_959_001",
+   "title": "Turquoise sleeveless dress with floral print",
+   "kind": "dress",
+   "predicted": "dress",
+   "p_true": 0.8232,
+   "pipeline_ok": true,
+   "seconds": 3.73
+  },
+  {
+   "id": "NMAAHC-2007_3_636_001",
+   "title": "White cotton children's dress",
+   "kind": "dress",
+   "predicted": "skirt",
+   "p_true": 0.2412,
+   "pipeline_ok": true,
+   "seconds": 5.99
+  },
+  {
+   "id": "NMAAHC-2007_3_954_001",
+   "title": "White open-front dress with gold sequins",
+   "kind": "dress",
+   "predicted": "dress",
+   "p_true": 0.4125,
+   "pipeline_ok": true,
+   "seconds": 3.19
+  },
+  {
+   "id": "NMAAHC-2007_3_618_001",
+   "title": "Pink cowl neck halter dress by Stephen Burrows",
+   "kind": "dress",
+   "predicted": "dress",
+   "p_true": 0.8434,
+   "pipeline_ok": true,
+   "seconds": 3.51
+  },
+  {
+   "id": "NMAAHC-2007_3_792_001",
+   "title": "Black velvet dress with glass bead embellishments",
+   "kind": "dress",
+   "predicted": "skirt",
+   "p_true": 0.1724,
+   "pipeline_ok": true,
+   "seconds": 3.61
+  },
+  {
+   "id": "NMAAHC-2007_3_944_001",
+   "title": "White embroidered net dress with lace",
+   "kind": "dress",
+   "predicted": "dress",
+   "p_true": 0.862,
+   "pipeline_ok": true,
+   "seconds": 2.99
+  },
+  {
+   "id": "NMAAHC-2011_90_004",
+   "title": "Green velvet dress worn by Lena Horne in the film Stormy Weather",
+   "kind": "dress",
+   "predicted": "dress",
+   "p_true": 0.8597,
+   "pipeline_ok": true,
+   "seconds": 3.36
+  },
+  {
+   "id": "NMAAHC-2007_3_965_001",
+   "title": "White striped cotton dress with lace",
+   "kind": "dress",
+   "predicted": "dress",
+   "p_true": 0.9017,
+   "pipeline_ok": true,
+   "seconds": 3.5
+  },
+  {
+   "id": "NMAAHC-2007_3_204_001",
+   "title": "Cream silk dress with pintucks",
+   "kind": "dress",
+   "predicted": "dress",
+   "p_true": 0.8286,
+   "pipeline_ok": true,
+   "seconds": 3.63
+  },
+  {
+   "id": "NMAAHC-2007_3_615_001",
+   "title": "Light taupe dress with beaded embellishments",
+   "kind": "dress",
+   "predicted": "dress",
+   "p_true": 0.7589,
+   "pipeline_ok": true,
+   "seconds": 3.98
+  },
+  {
+   "id": "NMAAHC-2007_3_651_001",
+   "title": "Yellow striped dress with asymmetrical collar",
+   "kind": "dress",
+   "predicted": "shirt",
+   "p_true": 0.2424,
+   "pipeline_ok": true,
+   "seconds": 4.8
+  },
+  {
+   "id": "NMAAHC-2007_3_939_001",
+   "title": "Yellow asymmetrical wrap around coat dress",
+   "kind": "dress",
+   "predicted": "shirt",
+   "p_true": 0.1004,
+   "pipeline_ok": true,
+   "seconds": 3.38
+  },
+  {
+   "id": "NMAAHC-2007_3_633_001",
+   "title": "Turquoise sleeveless dress with flower embroidery",
+   "kind": "dress",
+   "predicted": "dress",
+   "p_true": 0.725,
+   "pipeline_ok": true,
+   "seconds": 4.63
+  },
+  {
+   "id": "NMAAHC-2015_158_1_1_001",
+   "title": "Dress worn by Lupita Nyong'o as Patsey in the film 12 Years a Slave",
+   "kind": "dress",
+   "predicted": "dress",
+   "p_true": 0.9031,
+   "pipeline_ok": true,
+   "seconds": 4.87
+  },
+  {
+   "id": "NMAAHC-2007_3_922_001",
+   "title": "Cream pencil skirt with pleats",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.5178,
+   "pipeline_ok": true,
+   "seconds": 10.02
+  },
+  {
+   "id": "NMAAHC-2007_3_632_001",
+   "title": "Blue ankle length skirt with slit",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.6656,
+   "pipeline_ok": true,
+   "seconds": 4.29
+  },
+  {
+   "id": "NMAAHC-2007_3_832_001",
+   "title": "Black gathered satin wrap skirt",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.8856,
+   "pipeline_ok": true,
+   "seconds": 7.86
+  },
+  {
+   "id": "NMAAHC-2007_3_76_001",
+   "title": "Miniature pink skirt likely inspired by First Ladies Collection made by Ann Lowe",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.8377,
+   "pipeline_ok": true,
+   "seconds": 3.11
+  },
+  {
+   "id": "NMAAHC-2007_3_60_001",
+   "title": "Taupe wool skirt designed by Arthur McGee",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.6565,
+   "pipeline_ok": true,
+   "seconds": 2.71
+  },
+  {
+   "id": "NMAAHC-2007_3_339_001",
+   "title": "Navy velveteen circle skirt by Jay Smith",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.855,
+   "pipeline_ok": true,
+   "seconds": 3.21
+  },
+  {
+   "id": "NMAAHC-2007_3_74_001",
+   "title": "Dark blue maxi skirt designed by Arthur McGee",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.6908,
+   "pipeline_ok": true,
+   "seconds": 2.38
+  },
+  {
+   "id": "NMAAHC-2007_3_925_001",
+   "title": "Pink knit skirt",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.8647,
+   "pipeline_ok": true,
+   "seconds": 3.11
+  },
+  {
+   "id": "NMAAHC-2011_52_001-000001",
+   "title": "Skirt worn by an enslaved ancestor of Janett Sharee Galloway",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.7924,
+   "pipeline_ok": true,
+   "seconds": 2.43
+  },
+  {
+   "id": "NMAAHC-2007_3_59_001",
+   "title": "Grey pinstriped skirt designed by Arthur McGee",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.8774,
+   "pipeline_ok": true,
+   "seconds": 2.7
+  },
+  {
+   "id": "NMAAHC-2007_3_690_001",
+   "title": "Black wool wrap skirt with faux fur trim",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.8626,
+   "pipeline_ok": true,
+   "seconds": 2.75
+  },
+  {
+   "id": "NMAAHC-2007_3_52_2_001",
+   "title": "Lavender tweed skirt designed by Arthur McGee",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.8925,
+   "pipeline_ok": true,
+   "seconds": 2.46
+  },
+  {
+   "id": "NMAAHC-818AE3CE3D852_5001",
+   "title": "Women's US Army Service skirt worn by Brigadier General Hazel Johnson-Brown",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.8879,
+   "pipeline_ok": true,
+   "seconds": 2.79
+  },
+  {
+   "id": "NMAAHC-2007_3_61_001",
+   "title": "Gray wool skirt by Arthur McGee",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.8018,
+   "pipeline_ok": true,
+   "seconds": 3.0
+  },
+  {
+   "id": "NMAAHC-2014_27_2_1-2_001",
+   "title": "Black velvet skirt worn by Marian Anderson for her 1939 Lincoln Memorial concert",
+   "kind": "skirt",
+   "predicted": "skirt",
+   "p_true": 0.384,
+   "pipeline_ok": true,
+   "seconds": 3.8
+  },
+  {
+   "id": "NMAAHC-2017_52_4_001",
+   "title": "Track shorts worn by Wyomia Tyus for the 1968 Mexico XIX Olympics",
+   "kind": "shorts",
+   "predicted": "shorts",
+   "p_true": 0.6853,
+   "pipeline_ok": true,
+   "seconds": 3.42
+  },
+  {
+   "id": "NMAAHC-2015_231_1_1-2_001",
+   "title": "Team USA Olympic uniform shorts worn by Tommie Smith",
+   "kind": "shorts",
+   "predicted": "shorts",
+   "p_true": 0.4434,
+   "pipeline_ok": true,
+   "seconds": 2.62
+  },
+  {
+   "id": "NMAAHC-2024_60_2_2_001",
+   "title": "Gray suit pants owned by Melvin Van Peebles",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.7584,
+   "pipeline_ok": true,
+   "seconds": 3.77
+  },
+  {
+   "id": "NMAAHC-2024_60_1_2_001",
+   "title": "White suit pants worn by Melvin Van Peebles",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.5109,
+   "pipeline_ok": true,
+   "seconds": 3.54
+  },
+  {
+   "id": "NMAAHC-2024_60_8_2_001",
+   "title": "Bernard Johnson pants worn by Melvin Van Peebles",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.614,
+   "pipeline_ok": true,
+   "seconds": 2.43
+  },
+  {
+   "id": "NMAAHC-2024_60_5_001",
+   "title": "Black leather tapered pants worn by Melvin Van Peebles",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.6769,
+   "pipeline_ok": true,
+   "seconds": 3.03
+  },
+  {
+   "id": "NMAAHC-2016_10_2_001",
+   "title": "Brown leather pants designed by Dapper Dan for Rakim",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.5395,
+   "pipeline_ok": true,
+   "seconds": 2.56
+  },
+  {
+   "id": "NMAAHC-5573D9ED87E72_5001",
+   "title": "Trousers from Fruit of Islam uniform",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.4102,
+   "pipeline_ok": true,
+   "seconds": 3.26
+  },
+  {
+   "id": "NMAAHC-F278332F1B492_5001",
+   "title": "Uniform pants owned by Pullman Porter Robert Thomas",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.4079,
+   "pipeline_ok": true,
+   "seconds": 2.03
+  },
+  {
+   "id": "NMAAHC-2024_60_3_001",
+   "title": "Brown leather pants worn by Melvin Van Peebles",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.7171,
+   "pipeline_ok": true,
+   "seconds": 2.47
+  },
+  {
+   "id": "NMAAHC-2024_60_4_001",
+   "title": "Black leather pants worn by Melvin Van Peebles",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.5496,
+   "pipeline_ok": true,
+   "seconds": 2.3
+  },
+  {
+   "id": "NMAAHC-ReverendIke_Group002_001-000001",
+   "title": "Tuxedo trousers worn by Reverend Ike",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.341,
+   "pipeline_ok": true,
+   "seconds": 3.89
+  },
+  {
+   "id": "NMAAHC-0A78AB63A21D2_5001",
+   "title": "US Cavalry officer's uniform riding pants worn by John H. Alexander",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.733,
+   "pipeline_ok": true,
+   "seconds": 3.41
+  },
+  {
+   "id": "NMAAHC-2010_47_1ab_004-000001",
+   "title": "Pants from Fruit of Islam uniform",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.5725,
+   "pipeline_ok": true,
+   "seconds": 3.42
+  },
+  {
+   "id": "NMAAHC-F7FEE93400B52_5001",
+   "title": "US Navy dress uniform pants worn by Adm. Michelle Howard as commander",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.6608,
+   "pipeline_ok": true,
+   "seconds": 3.41
+  },
+  {
+   "id": "NMAAHC-2015_231_2_1-2_001",
+   "title": "1968 Olympic warm-up suit pants worn by Tommie Smith",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.6126,
+   "pipeline_ok": true,
+   "seconds": 3.4
+  },
+  {
+   "id": "NMAAHC-1C7F3B5946752_5001",
+   "title": "US Army green service uniform pants worn by General Colin L. Powell",
+   "kind": "pants",
+   "predicted": "pants",
+   "p_true": 0.3519,
+   "pipeline_ok": true,
+   "seconds": 3.85
+  }
+ ]
+}

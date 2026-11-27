@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Try-On</title>
+  </head>
+  <body>
+    <aside class="panel">
+      <header>
+        <h1>Virtual Try-On</h1>
+        <p class="subtitle">Measurement-driven 3D avatar &amp; garment try-on &middot; Phase 3</p>
+      </header>
+
+      <form id="body-form" autocomplete="off">
+        <fieldset class="sex">
+          <legend>Body</legend>
+          <label><input type="radio" name="sex" value="female" checked /> Female</label>
+          <label><input type="radio" name="sex" value="male" /> Male</label>
+        </fieldset>
+
+        <fieldset class="measurements">
+          <legend>Measurements</legend>
+          <label><span>Height <small>cm</small></span><input name="height" type="number" step="0.5" min="135" max="210" required /><span class="pred"></span></label>
+          <label><span>Weight <small>kg</small></span><input name="weight" type="number" step="0.5" min="35" max="200" /><span class="pred"></span></label>
+          <label><span>Bust / chest <small>cm</small></span><input name="bust" type="number" step="0.5" min="60" max="160" /><span class="pred" data-for="bust"></span></label>
+          <label><span>Waist <small>cm</small></span><input name="waist" type="number" step="0.5" min="50" max="150" /><span class="pred" data-for="navel_waist"></span></label>
+          <label><span>Hips <small>cm</small></span><input name="hips" type="number" step="0.5" min="70" max="160" /><span class="pred" data-for="hips"></span></label>
+          <label><span>Shoulder width <small>cm</small></span><input name="shoulder_width" type="number" step="0.5" min="28" max="55" /><span class="pred" data-for="shoulder_width"></span></label>
+          <label><span>Inseam <small>cm</small></span><input name="inseam" type="number" step="0.5" min="55" max="100" /><span class="pred" data-for="inseam"></span></label>
+          <p class="hint" id="predict-note">Only height is required. With your weight, empty fields are predicted
+            by a model trained on 6,068 people (ANSUR II); without it they keep the average body's value.</p>
+        </fieldset>
+
+        <label class="check"><input type="checkbox" id="apply-shape" checked /> Apply body-shape preset</label>
+
+        <div class="actions">
+          <button type="submit" id="generate">Fit avatar</button>
+          <button type="button" id="hw-only" class="secondary" title="Clear everything except height and weight">Height + weight only</button>
+        </div>
+      </form>
+
+      <section>
+        <p id="status" class="status">Connecting to the backend&hellip;</p>
+        <div id="shape-card" class="shape-card" hidden></div>
+        <table id="report" hidden>
+          <thead><tr><th>Measurement</th><th>Target</th><th>Avatar</th><th>Error</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <details open id="garment-panel">
+        <summary>Garment</summary>
+        <p class="hint">Pick a sample or upload a photo of a top, shirt, peplum top, dress, skirt, shorts, trousers, palazzo or kurta (on a plain background or a dress form). A top and a bottom can be worn together.</p>
+        <div class="samples" id="samples"></div>
+        <label class="upload"><input type="file" id="garment-file" accept="image/*" /> <span>Upload a photo&hellip;</span></label>
+        <p id="garment-status" class="status"></p>
+        <div id="wearing" class="wearing" hidden></div>
+        <div id="garment-info" hidden>
+          <div class="garment-previews">
+            <figure><img id="garment-photo" alt="The photo with the detected outline and landmarks" /><figcaption>Segmentation + landmarks</figcaption></figure>
+            <figure><img id="garment-uv" alt="The warped texture with the garment's UV layout" /><figcaption>Texture + UV layout</figcaption></figure>
+          </div>
+          <div class="outline-actions">
+            <button type="button" id="edit-outline" class="secondary small">Adjust outline&hellip;</button>
+            <span id="garment-notice" class="notice" hidden></span>
+          </div>
+          <div id="garment-scores" class="scores"></div>
+          <label data-sized>Size <select id="garment-size">
+            <option value="auto">Auto</option><option>XS</option><option>S</option><option>M</option>
+            <option>L</option><option>XL</option><option>XXL</option>
+          </select></label>
+          <div id="size-fit" class="size-fit"></div>
+          <label>Type <select id="garment-kind">
+            <optgroup label="Tops"><option value="tshirt">T-shirt / short-sleeved top</option>
+              <option value="tanktop">Tank top / sleeveless top</option><option value="shirt">Shirt / blouse</option><option value="peplum">Peplum top</option>
+              <option value="kurta">Kurta / kurti</option></optgroup>
+            <optgroup label="Bottoms"><option value="skirt">Skirt</option><option value="shorts">Shorts</option>
+              <option value="pants">Trousers (tapered)</option><option value="straight_pants">Straight-cut trousers</option><option value="palazzo">Palazzo</option></optgroup>
+            <optgroup label="Full outfits"><option value="dress">Dress</option></optgroup>
+          </select></label>
+          <label data-kinds="tshirt tanktop shirt peplum kurta dress">Fit <select id="garment-fit">
+            <option value="fitted">Fitted</option><option value="regular">Regular</option>
+            <option value="loose">Loose</option><option value="oversized">Oversized</option>
+          </select></label>
+          <label data-kinds="tshirt tanktop shirt peplum kurta dress">Neckline <select id="garment-neckline">
+            <option value="crew">Crew</option><option value="scoop">Scoop</option><option value="v">V</option><option value="strapless">Strapless</option>
+          </select></label>
+          <label class="range" data-cut="sleeve" data-kinds="tshirt shirt kurta dress peplum">Sleeve <input type="range" min="0" max="0.95" step="0.01" /><output></output></label>
+          <label class="range" data-cut="puff" data-kinds="tshirt shirt kurta dress peplum">Puff sleeve <input type="range" min="0" max="1" step="0.01" /><output></output></label>
+          <label class="range" data-cut="bell" data-kinds="tshirt shirt kurta dress peplum">Bell sleeve <input type="range" min="0" max="1" step="0.01" /><output></output></label>
+          <label class="range" data-cut="top_hem" data-kinds="tshirt tanktop shirt">Length <input type="range" min="0.2" max="0.92" step="0.01" /><output></output></label>
+          <label class="range" data-cut="skirt_length" data-kinds="dress kurta skirt peplum">Length <input type="range" min="0.1" max="0.95" step="0.01" /><output></output></label>
+          <label class="range" data-cut="taper" data-kinds="shorts pants palazzo straight_pants">Leg taper <input type="range" min="-0.2" max="0.15" step="0.005" /><output></output></label>
+          <label class="range" data-cut="leg" data-kinds="shorts pants palazzo straight_pants">Leg length <input type="range" min="0.1" max="1" step="0.01" /><output></output></label>
+          <label class="range" data-cut="seam" data-kinds="peplum">Flare starts <input type="range" min="0" max="0.75" step="0.01" /><output></output></label>
+          <label class="range" data-cut="flare" data-kinds="dress kurta skirt peplum">Flare (cm) <input type="range" min="0" max="20" step="0.5" /><output></output></label>
+          <label class="range" data-cut="ease" data-kinds="tshirt tanktop shirt kurta dress skirt shorts pants palazzo peplum straight_pants">Ease (cm) <input type="range" min="0.3" max="6" step="0.1" /><output></output></label>
+          <label>Fabric <select id="garment-fabric"></select></label>
+          <label class="range">Recolour <input type="range" id="garment-hue" min="-3.14" max="3.14" step="0.01" value="0" /><output></output></label>
+          <label class="range">Relief <input type="range" id="garment-relief" min="0" max="4" step="0.05" value="1" /><output></output></label>
+          <label class="check"><input type="checkbox" id="garment-show" checked /> Show garment</label>
+        </div>
+      </details>
+
+      <details>
+        <summary>Shape sliders <span class="badge">GPU</span></summary>
+        <p class="hint">Sliders change the morph-target weights only; the vertex shader blends the 72 targets every frame.
+          Measurements update when you let go.</p>
+        <div id="sliders"></div>
+        <button type="button" id="reset-sliders" class="secondary small">Reset to average</button>
+      </details>
+
+      <details open>
+        <summary>Illumination model</summary>
+        <label>Model
+          <select id="shading-model"></select>
+        </label>
+        <label class="check"><input type="checkbox" id="per-vertex" /> Per-vertex lighting (Gouraud)</label>
+        <label class="range" data-param="ks"><span>Specular k<sub>s</sub></span><input type="range" id="ks" min="0" max="1" step="0.01" value="0.15" /><output></output></label>
+        <label class="range" data-param="shininess">Shininess n <input type="range" id="shininess" min="1" max="200" step="1" value="24" /><output></output></label>
+        <label class="range" data-param="roughness">Roughness <input type="range" id="roughness" min="0.05" max="1" step="0.01" value="0.55" /><output></output></label>
+        <div class="formula" id="formula"></div>
+      </details>
+
+      <details>
+        <summary>View</summary>
+        <div class="view-options">
+          <label class="check"><input type="checkbox" id="show-tapes" checked /> Tape lines</label>
+          <label class="check"><input type="checkbox" id="show-underwear" checked /> Underwear</label>
+          <label class="check"><input type="checkbox" id="show-wireframe" /> Wireframe</label>
+          <label class="check"><input type="checkbox" id="turntable" /> Turntable</label>
+        </div>
+        <div class="camera-presets">
+          <button type="button" class="secondary small" data-view="front">Front</button>
+          <button type="button" class="secondary small" data-view="side">Side</button>
+          <button type="button" class="secondary small" data-view="back">Back</button>
+          <button type="button" class="secondary small" data-view="three-quarter">&frac34;</button>
+        </div>
+      </details>
+
+      <section class="downloads">
+        <button type="button" id="download-glb" class="secondary" disabled>Download .glb</button>
+        <button type="button" id="download-obj" class="secondary" disabled>Download .obj</button>
+      </section>
+    </aside>
+
+    <main id="viewport" aria-label="3D avatar viewport">
+      <div class="hud" id="hud"></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+    <dialog id="outline-editor" class="outline-editor">
+      <h2>Adjust the garment outline</h2>
+      <div class="toolbar">
+        <label class="check"><input type="radio" name="outline-mode" value="add" /> Add</label>
+        <label class="check"><input type="radio" name="outline-mode" value="erase" checked /> Erase</label>
+        <label class="brush">Brush <input type="range" data-size min="3" max="90" value="24" /><output>24 px</output></label>
+        <button type="button" class="secondary small" data-undo title="Ctrl+Z">Undo</button>
+        <button type="button" class="secondary small" data-reset>Reset</button>
+        <button type="button" class="secondary small" data-rotate title="Turn the photo 90&deg; clockwise">Rotate 90&deg;</button>
+      </div>
+      <div class="canvas-wrap"><canvas></canvas></div>
+      <p class="hint" data-status></p>
+      <div class="buttons">
+        <button type="button" class="secondary" data-cancel>Cancel</button>
+        <button type="button" data-apply>Apply outline</button>
+      </div>
+    </dialog>
+  </body>
+</html>
