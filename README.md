@@ -52,7 +52,6 @@ frontend/           Vite + Three.js viewer
   src/shading.js    illumination models (Lambert, Phong, Blinn-Phong, Cook-Torrance) in one ShaderMaterial
   src/garment.js    garment on the avatar: fabric shader (triplanar tile, sheen), follows the body's morphs
 docs/               plan, report notes and figures
-Prompts/            original idea discussion
 ```
 
 ## Setup (once per machine)
@@ -164,4 +163,8 @@ Networks (downloaded, not committed): U²-Net (Qin et al. 2020, Apache-2.0; the 
 CLIP ViT-B/32 (OpenAI, MIT; quantised ONNX export by Xenova, pinned revision).
 Garment photos in `backend/data/samples` and the evaluation photos: Smithsonian Open Access, National Museum of
 African American History and Culture, CC0 (titles and links in `samples.json`).
+Garment photos shown in `docs/img/phase2_shading.png`, `phase3_pipeline.png` and `phase3_bodies.png` (field-test
+photos, not committed): “Handloom Cotton Kurta in Tea Dyed” (Wikimedia Commons, CC BY 4.0); “Undershirt (ca. 1900)”
+(The Met Open Access, CC0); “Jam: Men's T Shirt (blue) - Geisha Love” by Liverpool Design Festival (Flickr, CC BY-SA 2.0);
+“Trainingpants.jpg” and “Chino pants.jpg” by Kuha455405 (Wikimedia Commons, CC BY-SA 3.0).
 Everything in `backend/tryon` and `frontend/src` is original project code.

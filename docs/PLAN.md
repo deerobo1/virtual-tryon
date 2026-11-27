@@ -8,7 +8,7 @@
 
 ## 1. What changed from the original plan (and why)
 
-The original plan (from the AI chat in `Prompts/`) is a good outline. These are the places where it would have hurt us:
+The original plan (from the first idea discussion) is a good outline. These are the places where it would have hurt us:
 
 | # | Original plan | Refined plan | Why |
 |---|---|---|---|
